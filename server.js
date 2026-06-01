@@ -18,7 +18,7 @@ const MIME_TYPES = {
   '.webm': 'video/webm'
 };
 
-const server = http.createServer((req, res) => {
+const handler = (req, res) => {
   console.log(`${req.method} ${req.url}`);
 
   // API endpoints
@@ -110,11 +110,17 @@ const server = http.createServer((req, res) => {
       res.end(content, 'utf-8');
     }
   });
-});
+};
 
-server.listen(PORT, 'localhost', () => {
-  console.log(`\n==================================================`);
-  console.log(`🚀 Praveen's Viral Poster Studio is running!`);
-  console.log(`👉 Open http://localhost:${PORT} in your browser.`);
-  console.log(`==================================================\n`);
-});
+const server = http.createServer(handler);
+
+if (require.main === module) {
+  server.listen(PORT, 'localhost', () => {
+    console.log(`\n==================================================`);
+    console.log(`🚀 Praveen's Viral Poster Studio is running!`);
+    console.log(`👉 Open http://localhost:${PORT} in your browser.`);
+    console.log(`==================================================\n`);
+  });
+}
+
+module.exports = handler;
