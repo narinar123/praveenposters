@@ -1,0 +1,19 @@
+{
+  "name": "praveenposters",
+  "version": "1.0.0",
+  "description": "Viral Poster Creator & Customizer with Audio Visualizer and WebM Exporter",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "poster",
+    "canva",
+    "freepik",
+    "audio-visualizer",
+    "video-exporter"
+  ],
+  "author": "Antigravity",
+  "license": "ISC"
+}

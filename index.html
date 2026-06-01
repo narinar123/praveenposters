@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praveen's Viral Poster Studio & Designer</title>
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Gradients -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-badge">PRO</span>
+        <h1 class="app-title">Praveen's <span>Viral Poster Studio</span></h1>
+      </div>
+      <p class="app-subtitle">Create premium, beat-synced posters with viral music for Reels & Shorts</p>
+    </header>
+
+    <div class="main-layout">
+      <!-- Sidebar / Controls -->
+      <aside class="editor-sidebar">
+        
+        <!-- Accordion 1: Templates -->
+        <section class="control-card active" id="sec-templates">
+          <div class="card-header">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            <h2>1. Select Premium Template</h2>
+          </div>
+          <div class="card-body">
+            <div class="template-grid">
+              <div class="template-thumb active" data-template="tech-hero">
+                <div class="thumb-preview tech-hero-thumb"></div>
+                <span>AI & Tech Hero</span>
+              </div>
+              <div class="template-thumb" data-template="clean-editorial">
+                <div class="thumb-preview clean-editorial-thumb"></div>
+                <span>Clean Editorial</span>
+              </div>
+              <div class="template-thumb" data-template="warm-inspiration">
+                <div class="thumb-preview warm-inspiration-thumb"></div>
+                <span>Warm Inspiration</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Accordion 2: Uniposter 365 Prompts Calendar -->
+        <section class="control-card active" id="sec-prompts">
+          <div class="card-header">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <h2>2. Uniposter Calendar (365 Days)</h2>
+          </div>
+          <div class="card-body">
+            
+            <!-- Day Slider -->
+            <div class="input-group">
+              <label for="day-slider">Select Day of Year: <span id="val-day" style="color: var(--secondary); font-weight: 800;">Day 1</span></label>
+              <input type="range" id="day-slider" min="1" max="365" value="1">
+            </div>
+
+            <!-- Search Input -->
+            <div class="input-group">
+              <label for="prompt-search">Search Prompt Ideas</label>
+              <input type="text" id="prompt-search" placeholder="Type keywords e.g. coffee, autumn, success...">
+            </div>
+
+            <!-- Select Box populated by all 365 prompts -->
+            <div class="input-group">
+              <label for="prompt-select">Match Prompts List</label>
+              <select id="prompt-select" size="5" style="height: 100px;">
+                <!-- Populated dynamically by fetch -->
+              </select>
+            </div>
+            
+            <button id="btn-apply-prompt" class="btn btn-primary" type="button" style="width: 100%; margin-top: 6px;">
+              Apply Selected Day Theme
+            </button>
+          </div>
+        </section>
+
+        <!-- Accordion 3: Photo Control -->
+        <section class="control-card" id="sec-photo">
+          <div class="card-header">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <h2>3. Photo & Enhancements</h2>
+          </div>
+          <div class="card-body">
+            
+            <!-- Preloaded Photo Selection -->
+            <div class="input-group">
+              <label>Choose Preset Photo</label>
+              <div class="photo-preset-selector">
+                <button class="preset-btn active" id="btn-preset-blazer" type="button">
+                  Beige Blazer
+                </button>
+                <button class="preset-btn" id="btn-preset-bomber" type="button">
+                  Black Bomber
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Upload -->
+            <div class="input-group">
+              <label for="photo-file" class="file-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                Upload Custom Portrait Photo
+              </label>
+              <input type="file" id="photo-file" accept="image/*">
+            </div>
+
+            <!-- Image Positioning -->
+            <div class="input-group row-inputs">
+              <div>
+                <label for="img-scale">Scale: <span id="val-scale">1.0x</span></label>
+                <input type="range" id="img-scale" min="0.5" max="2.5" step="0.05" value="1.0">
+              </div>
+              <div>
+                <label for="img-y">Y Pos: <span id="val-y">0px</span></label>
+                <input type="range" id="img-y" min="-300" max="300" step="5" value="0">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="img-x">X Pos: <span id="val-x">0px</span></label>
+              <input type="range" id="img-x" min="-300" max="300" step="5" value="0">
+            </div>
+
+            <!-- "nehance" Enhancements -->
+            <div class="enhancement-box">
+              <h3>Photo Adjustments ("nehance")</h3>
+              <div class="input-group row-inputs">
+                <div>
+                  <label for="filter-bright">Brightness</label>
+                  <input type="range" id="filter-bright" min="50" max="150" value="100">
+                </div>
+                <div>
+                  <label for="filter-contrast">Contrast</label>
+                  <input type="range" id="filter-contrast" min="50" max="150" value="100">
+                </div>
+              </div>
+              <div class="input-group row-inputs">
+                <div>
+                  <label for="filter-saturate">Saturation</label>
+                  <input type="range" id="filter-saturate" min="50" max="200" value="100">
+                </div>
+                <div>
+                  <label for="filter-feather">Feather Edge</label>
+                  <input type="range" id="filter-feather" min="0" max="100" value="20">
+                </div>
+              </div>
+              <div class="input-group row-inputs">
+                <div>
+                  <label for="filter-shadow">Photo Glow</label>
+                  <input type="range" id="filter-shadow" min="0" max="30" value="10">
+                </div>
+                <div>
+                  <label for="shadow-color">Glow Color</label>
+                  <input type="color" id="shadow-color" value="#ff7700">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Accordion 4: Text & Branding -->
+        <section class="control-card" id="sec-text">
+          <div class="card-header">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+            <h2>4. Poster Text & Branding</h2>
+          </div>
+          <div class="card-body">
+            
+            <div class="input-group">
+              <label for="brand-text">Branding Logo Text</label>
+              <input type="text" id="brand-text" value="Guide IT Solutions">
+            </div>
+
+            <div class="input-group">
+              <label for="main-heading">Main Title / Headline</label>
+              <input type="text" id="main-heading" value="Become an AI & Tech Hero">
+            </div>
+
+            <div class="input-group">
+              <label for="sub-heading">Sub-headline (Colored)</label>
+              <input type="text" id="sub-heading" value="IN JUST 15 DAYS">
+            </div>
+
+            <div class="input-group">
+              <label for="badge-text">Promo Badge text</label>
+              <input type="text" id="badge-text" value="NO EDUCATION REQUIRED • NO SKILLS REQUIRED">
+            </div>
+
+            <div class="input-group">
+              <label>Highlight Points</label>
+              <div class="points-inputs">
+                <input type="text" id="point-1" value="🚀 AI Tools Masterclass">
+                <input type="text" id="point-2" value="💻 Real Project Building">
+                <input type="text" id="point-3" value="🗣️ Learn in Mother Tongue">
+                <input type="text" id="point-4" value="📈 Guaranteed Career Growth">
+              </div>
+            </div>
+
+            <div class="input-group row-inputs">
+              <div>
+                <label for="phone-text">Phone / WhatsApp</label>
+                <input type="text" id="phone-text" value="8884162999">
+              </div>
+              <div>
+                <label for="web-text">Website Link</label>
+                <input type="text" id="web-text" value="www.guideitsol.com">
+              </div>
+            </div>
+
+            <div class="input-group row-inputs">
+              <div>
+                <label for="primary-color">Theme Primary</label>
+                <input type="color" id="primary-color" value="#00d2ff">
+              </div>
+              <div>
+                <label for="secondary-color">Theme Accent</label>
+                <input type="color" id="secondary-color" value="#ff6600">
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Accordion 5: Select Viral Beat -->
+        <section class="control-card" id="sec-music">
+          <div class="card-header">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <h2>5. Select Viral Beat</h2>
+          </div>
+          <div class="card-body">
+            
+            <div class="music-list">
+              <div class="music-track active" data-track="1">
+                <div class="track-info">
+                  <span class="track-title">Cybernetic Bassline (Reels Mix)</span>
+                  <span class="track-desc">Heavy bass drop, synth wave loops</span>
+                </div>
+                <div class="track-status">ACTIVE</div>
+              </div>
+              <div class="music-track" data-track="2">
+                <div class="track-info">
+                  <span class="track-title">Inspirational Tech-House Beat</span>
+                  <span class="track-desc">Uplifting, clean punchy kicks</span>
+                </div>
+                <div class="track-status">SELECT</div>
+              </div>
+              <div class="music-track" data-track="3">
+                <div class="track-info">
+                  <span class="track-title">Future Lofi-Chill Drop</span>
+                  <span class="track-desc">Ambient, chill synth and rhythmic beat</span>
+                </div>
+                <div class="track-status">SELECT</div>
+              </div>
+            </div>
+
+            <div class="audio-controls">
+              <button id="btn-play-music" type="button" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Play Music</span>
+              </button>
+              
+              <div class="beat-reactivity-toggle">
+                <label class="switch">
+                  <input type="checkbox" id="toggle-beat-react" checked>
+                  <span class="slider"></span>
+                </label>
+                <span>Beat Reactive Visuals</span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="visualizer-style">Visualizer Style</label>
+              <select id="visualizer-style">
+                <option value="bars">Retro Frequency Bars</option>
+                <option value="circle">Circular Pulsating Orbit</option>
+                <option value="wave">Fluid Waveform Ribbon</option>
+                <option value="off">No Visualizer Overlay</option>
+              </select>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Accordion 6: Export -->
+        <section class="control-card" id="sec-export">
+          <div class="card-header">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <h2>6. Export & Download</h2>
+          </div>
+          <div class="card-body export-actions">
+            
+            <button id="btn-export-png" class="btn btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Download Poster Image (PNG)
+            </button>
+
+            <button id="btn-export-video" class="btn btn-accent" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              Record Viral Reel Video (WebM + Audio)
+            </button>
+            
+            <div id="recording-progress" class="recording-status hidden">
+              <div class="spinner"></div>
+              <span>Recording Reel... <b id="rec-time">0s</b></span>
+            </div>
+
+            <p class="export-note">
+              <b>Tip:</b> "Record Viral Reel Video" records a 10-second clip of the poster animating to the selected viral music beat and outputs a high-quality video file ready to upload to Instagram, TikTok, or YouTube Shorts!
+            </p>
+
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- Preview Arena -->
+      <main class="preview-arena">
+        
+        <div class="poster-frame-container">
+          
+          <!-- Live Interactive Poster Card -->
+          <div id="poster-element" class="poster-card template-tech-hero beat-element">
+            
+            <!-- Canvas Overlay for Beat Visualizer & Video Capture -->
+            <canvas id="visualizer-canvas" class="visualizer-overlay"></canvas>
+            
+            <!-- Floating Particle Canvas -->
+            <canvas id="particles-canvas" class="particles-overlay"></canvas>
+
+            <!-- Poster Dynamic Content -->
+            <div class="poster-bg-overlay"></div>
+            
+            <div class="poster-glow-accent"></div>
+            
+            <!-- Floating Sidebar Cards (Right Side) -->
+            <div class="poster-sidebar-cards">
+              <div class="sidebar-card">
+                <div class="card-icon">🧠</div>
+                <span>AI Tools</span>
+              </div>
+              <div class="sidebar-card">
+                <div class="card-icon">💻</div>
+                <span>Tech Skills</span>
+              </div>
+              <div class="sidebar-card">
+                <div class="card-icon">🚀</div>
+                <span>Real Projects</span>
+              </div>
+              <div class="sidebar-card">
+                <div class="card-icon">👥</div>
+                <span>Career Growth</span>
+              </div>
+            </div>
+
+            <!-- Top Header (Highlighter handwriting & Logo) -->
+            <div class="poster-top-header">
+              <div class="header-logo-row">
+                <span class="logo-txt" id="p-brand-text">Guide IT Solutions</span>
+                <span class="logo-dot"></span>
+              </div>
+              <div class="header-handwriting">
+                <span class="highlight-yellow">Turn Your Potential Into Power!</span>
+                <span class="handwritten-arrow">➔</span>
+              </div>
+            </div>
+
+            <!-- Double "NO" Badges -->
+            <div class="poster-no-badges" id="p-no-badges">
+              <div class="no-row navy-row">
+                <span class="huge-no">NO</span>
+                <div class="no-desc">
+                  <span>EDUCATION</span>
+                  <span>REQUIRED</span>
+                </div>
+              </div>
+              <div class="no-row orange-row">
+                <span class="huge-no">NO</span>
+                <div class="no-desc">
+                  <span>SKILLS</span>
+                  <span>REQUIRED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mid Banner -->
+            <div class="poster-mid-banner">
+              <span>Learn in Your Natural Mother Tongue</span>
+            </div>
+
+            <!-- Subject Portrait Photo Layer -->
+            <div class="poster-photo-container">
+              <img id="poster-photo-img" src="" class="poster-portrait-image" alt="Portrait">
+              <div id="poster-photo-fallback" class="poster-portrait-fallback">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M50 40a15 15 0 1 0 0-30 15 15 0 0 0 0 30zM15 90c0-15 15-25 35-25s35 10 35 25" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="poster-content">
+              <span class="content-announcement">Become an</span>
+              <div class="content-title-box">
+                <span class="title-navy">AI & TECH</span>
+                <span class="title-orange-hero" id="p-main-heading">HERO</span>
+              </div>
+              <div class="subheading-brush-marker">
+                <span class="marker-bg" id="p-sub-heading">IN JUST 15 DAYS</span>
+              </div>
+            </div>
+
+            <!-- Double Pill Buttons (Coding / No Coding) -->
+            <div class="poster-pill-buttons">
+              <div class="pill-btn pill-navy">
+                <span class="pill-icon">&lt;/&gt;</span>
+                <div class="pill-txt">
+                  <span>CODING</span>
+                  <span>For Creators</span>
+                </div>
+              </div>
+              <div class="pill-btn pill-orange">
+                <span class="pill-icon">🖱️</span>
+                <div class="pill-txt">
+                  <span>NO CODING</span>
+                  <span>For Everyone</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Program Benefits Card -->
+            <div class="poster-benefits-card" id="p-benefits-card">
+              <h4 id="p-benefits-title">Why You'll Love This Program?</h4>
+              <div class="benefits-row" id="p-benefits-row">
+                <!-- Dynamically populated from points -->
+              </div>
+            </div>
+
+            <!-- Handdrawn Quote & Crown (Bottom Right) -->
+            <div class="poster-handdrawn-quote">
+              <div class="quote-header">
+                <span class="crown-icon">👑</span>
+                <span class="brush-stroke-text">"Don't Just Dream About The Future,</span>
+              </div>
+              <span class="brush-stroke-textHighlight">Build It!"</span>
+            </div>
+
+            <!-- Circle stamp -->
+            <div class="circle-stamp beat-element" id="circle-stamp-right">
+              <svg viewBox="0 0 100 100" class="circular-text-svg">
+                <path id="textPath" d="M 50,50 m -35,0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="none" />
+                <text font-family="'Outfit', sans-serif" font-weight="700" font-size="7" fill="currentColor">
+                  <textPath href="#textPath" startOffset="0%">
+                    ANYONE CAN LEARN • ANYONE CAN GROW • ANYONE CAN LEARN • ANYONE CAN GROW •
+                  </textPath>
+                </text>
+              </svg>
+              <div class="stamp-inner">
+                <span>AI</span>
+                <span>HERO</span>
+              </div>
+            </div>
+
+            <!-- Footer Section -->
+            <div class="poster-footer">
+              <div class="footer-call-box">
+                <span class="footer-label">CALL / WHATSAPP NOW</span>
+                <div class="footer-phone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span id="p-phone-text">8884162999</span>
+                </div>
+              </div>
+              <div class="footer-divider"></div>
+              <div class="footer-web-box">
+                <span class="footer-label">VISIT OUR WEBSITE</span>
+                <div class="footer-web" id="p-web-text">www.guideitsol.com</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Video Playback Preview / Visualizer controls -->
+          <div class="preview-overlay-bar">
+            <span class="pulse-indicator" id="pulse-indicator">
+              <span class="pulse-dot"></span>
+              Visualizer Active
+            </span>
+            <div class="volume-slider-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <input type="range" id="volume-control" min="0" max="1" step="0.05" value="0.5">
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
